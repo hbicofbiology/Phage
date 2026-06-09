@@ -1,0 +1,22 @@
+{
+  "name": "phage",
+  "version": "1.0.0",
+  "description": "Phage — a Discord bot by hbicofbiology",
+  "author": "hbicofbiology",
+  "private": true,
+  "workspaces": [
+    "bot",
+    "api",
+    "dashboard"
+  ],
+  "scripts": {
+    "bot": "npm run dev --workspace=bot",
+    "api": "npm run dev --workspace=api",
+    "dashboard": "npm run dev --workspace=dashboard",
+    "dev": "concurrently \"npm run bot\" \"npm run api\"",
+    "start": "concurrently \"npm run start --workspace=bot\" \"npm run start --workspace=api\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
